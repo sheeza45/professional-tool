@@ -1,0 +1,21 @@
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+import JobCard from "../../components/JobCard";
+import { jobs } from "../../data/jobs";
+
+export default function JobsPage() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="px-6 py-12 flex flex-col items-center bg-gray-50 flex-1">
+        <h1 className="text-5xl font-bold gradient-text mb-6">All Jobs</h1>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
+          {jobs.map((job) => (
+            <JobCard key={job.id} {...job} />
+          ))}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
